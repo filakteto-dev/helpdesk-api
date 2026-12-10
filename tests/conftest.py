@@ -1,3 +1,7 @@
+import os
+
+os.environ.setdefault("SECRET_KEY", "test_secret-key-that-is-longer-than-32-bytes")
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select
