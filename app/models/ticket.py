@@ -10,7 +10,8 @@ from app.db.base import Base
 if TYPE_CHECKING:
     from app.models.user import User
 
-class TicketStatus(str, enum.Enum):
+
+class TicketStatus(enum.StrEnum):
     OPEN = "open"
     IN_PROGRESS = "in_progress"
     RESOLVED = "resolved"
@@ -39,4 +40,4 @@ class Ticket(Base):
         server_default=func.now(),
     )
 
-    owner: Mapped["User"] = relationship("User", back_populates="tickets")
+    owner: Mapped[User] = relationship("User", back_populates="tickets")

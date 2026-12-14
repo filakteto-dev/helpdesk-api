@@ -14,7 +14,6 @@ from app.db.session import get_db
 from app.main import app
 from app.models.user import User, UserRole
 
-
 TEST_DATABASE_URL = "sqlite://"
 TEST_SECRET_KEY = "test_secret-key-that-is-longer-than-32-bytes"
 
@@ -53,9 +52,7 @@ def _create_auth_headers_for_role(
 
     with TestingSessionLocal() as db:
         user = db.execute(
-            select(User).where(
-                User.email == user_data["email"]
-            )
+            select(User).where(User.email == user_data["email"])
         ).scalar_one()
 
         user.role = role

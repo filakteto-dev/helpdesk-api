@@ -26,6 +26,7 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)) -> UserRespon
     user = auth_service.register_user(user_data)
     return user
 
+
 @router.post("/login", response_model=TokenResponse)
 def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
@@ -38,6 +39,7 @@ def login(
     )
     return TokenResponse(access_token=access_token)
 
+
 @router.get("/me", response_model=UserResponse)
-def get_me(current_user = Depends(get_current_user)) -> UserResponse:
+def get_me(current_user=Depends(get_current_user)) -> UserResponse:
     return current_user

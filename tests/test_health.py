@@ -28,7 +28,7 @@ def test_healthcheck_db_ready_returns_ok(client):
 
 def test_healthcheck_db_ready_returns_503_when_db_down(client):
     app.dependency_overrides[get_db] = broken_get_db
-    
+
     response = client.get("/health/ready")
     assert response.status_code == 503
     assert response.json() == {"detail": "database unavailable"}
