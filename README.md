@@ -352,4 +352,4 @@ closed
 
 ## Status
 
-The backend MVP and local containerized environment are complete. Future improvements may include continuous integration, a frontend demo client, ticket comments, production deployment configuration, and observability.
+The backend MVP and local containerized environment are complete. Future improvements may include a frontend demo client, ticket comments, production deployment configuration, and observability.
