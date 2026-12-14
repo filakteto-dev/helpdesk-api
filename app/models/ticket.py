@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from app.models.user import User
 
 
-class TicketStatus(str, enum.Enum):
+class TicketStatus(enum.StrEnum):
     OPEN = "open"
     IN_PROGRESS = "in_progress"
     RESOLVED = "resolved"

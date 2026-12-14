@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from app.models.ticket import Ticket
 
 
-class UserRole(str, enum.Enum):
+class UserRole(enum.StrEnum):
     USER = "user"
     SUPPORT = "support"
     ADMIN = "admin"

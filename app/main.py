@@ -26,10 +26,10 @@ def healthcheck() -> dict[str, str]:
 def healthcheck_ready(db: Session = Depends(get_db)) -> dict:
     try:
         db.execute(text("SELECT 1"))
-    except SQLAlchemyError:
+    except SQLAlchemyError as err:
         logger.exception("Database readiness check failed")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="database unavailable",
-        )
+        ) from err
     return {"status": "ok", "database": "ok"}
