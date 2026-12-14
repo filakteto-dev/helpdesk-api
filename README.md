@@ -107,7 +107,13 @@ cd helpdesk-api
 cp .env.example .env
 ```
 
-Replace the example `SECRET_KEY` before using the application outside local development.
+Generate a secret key and put it into `SECRET_KEY` in `.env`:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+The application refuses to start if `SECRET_KEY` is missing or shorter than 32 characters.
 
 ### 3. Build and start the stack
 
@@ -185,6 +191,8 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
+Then generate `SECRET_KEY` as described in the Docker setup above.
+
 ### 4. Start PostgreSQL
 
 ```bash
@@ -216,7 +224,8 @@ Create a `.env` file based on `.env.example`.
 ```env
 APP_NAME=Helpdesk API
 DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/helpdesk
-SECRET_KEY=change-me
+# Generate: python -c "import secrets; print(secrets.token_urlsafe(32))"
+SECRET_KEY=
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 ```
