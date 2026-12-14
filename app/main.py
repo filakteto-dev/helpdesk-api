@@ -1,14 +1,13 @@
-from fastapi import FastAPI
+import logging
+
+from fastapi import Depends, FastAPI, HTTPException, status
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
-from fastapi import Depends
-from app.db.session import get_db
-from sqlalchemy import text
-from fastapi import HTTPException, status
-import logging
 
 from app.api.v1.endpoints.auth import router as auth_router
 from app.api.v1.endpoints.tickets import router as tickets_router
+from app.db.session import get_db
 
 app = FastAPI(title="Helpdesk API")
 

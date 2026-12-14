@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.dependencies.auth import get_current_user
 from app.models import User
-from app.schemas.ticket import TicketRead, TicketCreate, TicketStatusUpdate
+from app.schemas.ticket import TicketCreate, TicketRead, TicketStatusUpdate
 from app.services.ticket_service import TicketService
 
 router = APIRouter(

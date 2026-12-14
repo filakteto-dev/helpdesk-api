@@ -1,6 +1,7 @@
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+
 class Settings(BaseSettings):
     APP_NAME: str = "Helpdesk API"
     DATABASE_URL: str = "postgresql+psycopg://postgres:postgres@localhost:5432/helpdesk"

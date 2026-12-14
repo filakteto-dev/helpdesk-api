@@ -1,7 +1,7 @@
 import enum
 from datetime import datetime
-
 from typing import TYPE_CHECKING
+
 from sqlalchemy import Boolean, DateTime, Enum, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -35,7 +35,7 @@ class User(Base):
         nullable=False,
         server_default=func.now(),
     )
-    tickets: Mapped[list["Ticket"]] = relationship(
+    tickets: Mapped[list[Ticket]] = relationship(
         "Ticket",
         back_populates="owner",
     )

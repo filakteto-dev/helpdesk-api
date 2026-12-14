@@ -39,4 +39,4 @@ class Ticket(Base):
         server_default=func.now(),
     )
 
-    owner: Mapped["User"] = relationship("User", back_populates="tickets")
+    owner: Mapped[User] = relationship("User", back_populates="tickets")
