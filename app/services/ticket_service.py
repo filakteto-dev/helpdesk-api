@@ -24,21 +24,19 @@ class TicketService:
         ticket = self.ticket_repository.get_by_id(ticket_id)
         if not ticket or ticket.owner_id != owner_id:
             raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Ticket not found"
+                status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not found"
             )
         return ticket
 
     def update_ticket_status(
-            self,
-            ticket_id: int,
-            new_status: TicketStatus,
-            current_user: User,
+        self,
+        ticket_id: int,
+        new_status: TicketStatus,
+        current_user: User,
     ) -> Ticket:
         if current_user.role not in (UserRole.SUPPORT, UserRole.ADMIN):
             raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Not enough permissions"
+                status_code=status.HTTP_403_FORBIDDEN, detail="Not enough permissions"
             )
 
         ticket = self.ticket_repository.get_by_id(ticket_id)

@@ -52,9 +52,7 @@ def _create_auth_headers_for_role(
 
     with TestingSessionLocal() as db:
         user = db.execute(
-            select(User).where(
-                User.email == user_data["email"]
-            )
+            select(User).where(User.email == user_data["email"])
         ).scalar_one()
 
         user.role = role

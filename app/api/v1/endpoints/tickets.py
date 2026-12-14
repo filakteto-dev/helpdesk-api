@@ -17,6 +17,7 @@ router = APIRouter(
     },
 )
 
+
 @router.post(
     "/",
     response_model=TicketRead,
@@ -25,7 +26,7 @@ router = APIRouter(
 def create_ticket(
     ticket_data: TicketCreate,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
 ):
     ticket_service = TicketService(db)
     ticket = ticket_service.create_ticket(
@@ -34,18 +35,19 @@ def create_ticket(
     )
     return ticket
 
+
 @router.get(
     "/",
     response_model=list[TicketRead],
     status_code=status.HTTP_200_OK,
 )
 def get_my_tickets(
-        db: Session = Depends(get_db),
-        current_user: User = Depends(get_current_user)
+    db: Session = Depends(get_db), current_user: User = Depends(get_current_user)
 ):
     ticket_service = TicketService(db)
     tickets = ticket_service.get_my_tickets(owner_id=current_user.id)
     return tickets
+
 
 @router.get(
     "/{ticket_id}",
@@ -58,9 +60,9 @@ def get_my_tickets(
     },
 )
 def get_my_ticket(
-        ticket_id: int,
-        db: Session = Depends(get_db),
-        current_user: User = Depends(get_current_user)
+    ticket_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     ticket_service = TicketService(db)
     ticket = ticket_service.get_my_ticket(
@@ -68,6 +70,7 @@ def get_my_ticket(
         owner_id=current_user.id,
     )
     return ticket
+
 
 @router.patch(
     "/{ticket_id}/status",
@@ -83,10 +86,10 @@ def get_my_ticket(
     },
 )
 def update_ticket_status(
-        ticket_id: int,
-        status_data: TicketStatusUpdate,
-        db: Session = Depends(get_db),
-        current_user: User = Depends(get_current_user),
+    ticket_id: int,
+    status_data: TicketStatusUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     ticket_service = TicketService(db)
     ticket = ticket_service.update_ticket_status(

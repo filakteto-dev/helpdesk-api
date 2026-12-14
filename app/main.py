@@ -16,9 +16,11 @@ app.include_router(tickets_router)
 
 logger = logging.getLogger(__name__)
 
+
 @app.get("/health")
 def healthcheck() -> dict[str, str]:
     return {"status": "ok"}
+
 
 @app.get("/health/ready")
 def healthcheck_ready(db: Session = Depends(get_db)) -> dict:
@@ -28,5 +30,6 @@ def healthcheck_ready(db: Session = Depends(get_db)) -> dict:
         logger.exception("Database readiness check failed")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="database unavailable",)
+            detail="database unavailable",
+        )
     return {"status": "ok", "database": "ok"}

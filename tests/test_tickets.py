@@ -85,10 +85,7 @@ def test_get_my_tickets_returns_created_tickets(client, auth_headers):
     assert isinstance(response_data, list)
     assert len(response_data) == 2
 
-    returned_titles = {
-        ticket["title"]
-        for ticket in response_data
-    }
+    returned_titles = {ticket["title"] for ticket in response_data}
 
     assert returned_titles == {
         VALID_TICKET_DATA["title"],

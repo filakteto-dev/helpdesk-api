@@ -172,9 +172,7 @@ def test_get_current_user_rejects_token_without_subject(client):
 
     response = client.get(
         "/auth/me",
-        headers={
-            "Authorization": f"Bearer {token}"
-        },
+        headers={"Authorization": f"Bearer {token}"},
     )
 
     assert response.status_code == 401
@@ -190,9 +188,7 @@ def test_get_current_user_rejects_token_for_unknown_user(client):
 
     response = client.get(
         "/auth/me",
-        headers={
-            "Authorization": f"Bearer {token}"
-        },
+        headers={"Authorization": f"Bearer {token}"},
     )
 
     assert response.status_code == 401
