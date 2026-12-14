@@ -1,4 +1,5 @@
 # Helpdesk API
+![tests](https://github.com/Filakteto-dev/helpdesk-api/actions/workflows/tests.yml/badge.svg)
 
 Backend API for a support ticket system.
 
